@@ -1,0 +1,23 @@
+Relationship types (to split tables for efficiency ):
+
+1. one to many
+
+CREATE TABLE student (
+	id SERIAL PRIMARY KEY,
+	first_name TEXT,
+	last_name TEXT
+);
+
+CREATE TABLE contact_detail (
+	id INTEGER REFERENCES student(id) UNIQUE,
+	tel TEXT,
+	address TEXT
+)
+
+    Student       |         Contact
+id                |      id
+first_name        |      tel
+last_name         |      address
+
+2. one to one
+3. many to many

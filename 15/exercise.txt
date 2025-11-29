@@ -1,0 +1,34 @@
+1. Copy the Many to One in queries.sql:
+
+-- Many to One --
+CREATE TABLE homework_submission (
+  id SERIAL PRIMARY KEY,
+  mark INTEGER,
+  student_id INTEGER REFERENCES student(id)
+);
+
+2. paste the code in Query (student table). Click play and refresh the table. New table will be created: homework_submission.
+
+3. let's add some details. Copy the code below and paste in Query:
+
+-- Data --
+INSERT INTO homework_submission (mark, student_id)
+VALUES (98, 1), (87, 1), (88, 1)
+
+# id is the id for the piece of homework, while the student_id is the the student id
+
+4. Join the student and homework_submission tables:
+
+SELECT *
+FROM student
+JOIN homework_submission
+ON student.id = student_id
+
+# we want to narrow down the result above by using SQL command at below, as it has too many id columns
+
+5. SELECT particular columns:
+
+SELECT student.id, first_name, last_name, mark
+FROM student
+JOIN homework_submission
+ON student.id = student_id

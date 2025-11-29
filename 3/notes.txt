@@ -1,0 +1,3 @@
+SQL READ:
+
+SELECT * FROM <Name of Table>

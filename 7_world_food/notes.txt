@@ -1,0 +1,11 @@
+This is an exercise for you to put the world-food.csv data into db:
+
+1. under world db create new table: world_food (SQL CREATE)
+2. the header is: id (int) | country (charvar(45)) | rice_production (float) | wheat_production (float). Now do the exercise 
+3. import the csv file.
+4. FYI, before import, when you open the CSV file in VSC, there's no id colum for each of the record. We want Postgres to auto generate the id for our primary key. When you importing the file, make sure to delete the id in Columns (next to Options), as we do not have the id data (we cannot import).  
+5. Click OK. Then, view the data.
+6. To query the data go to 8 
+
+# float is a datatype in SQL
+

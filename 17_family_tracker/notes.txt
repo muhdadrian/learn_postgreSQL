@@ -1,0 +1,42 @@
+install (npm i) first
+
+1. establish the relationship between 'users' and 'visited_countries' tables. It's a one to many relationship (one user visited many countries).
+
+2. to establish the relationship, we can alter the visited_countries table by adding foreign key or simply drop our previous two tables or to delete them in pg admin:
+
+ DROP TABLE IF EXISTS visited_countries, users;
+
+3. we add foreign key in visited_countries table to connect with primary key in users table. users table is one, while visited_countries table is many (one to many relationship). 
+
+CREATE TABLE users(
+id SERIAL PRIMARY KEY,
+name VARCHAR(15) UNIQUE NOT NULL,
+color VARCHAR(15)
+);
+
+CREATE TABLE visited_countries(
+id SERIAL PRIMARY KEY,
+country_code CHAR(2) NOT NULL,
+user_id INTEGER REFERENCES users(id)
+);
+
+# foreign key: user_id INTEGER REFERENCES users(id)
+# primary key: id SERIAL PRIMARY KEY
+
+4. feel free to copy and paste all the SQL command in queries.sql and paste it to pg admin
+
+5. right click the world db and click the query tool. Paste all the command and run the code.
+
+6. the first four columns are visited_countries table, and the rest is users table
+
+7. go to index.js. We'll add multi-user functionality. The solution is in solution.js. You can right click both index.js and solution.js, and click the Compare with Selected. You'll gonna have split screen. You can see which line of code is subtracted or modified (-) and which line of code is added (+) compared to other file.
+
+8. you check the country code:
+
+SELECT country_code FROM visited_countries JOIN users ON users.id = user_id
+
+9. to check another country code:
+
+SELECT country_code FROM visited_countries JOIN users ON users.id = user_id WHERE user_id = 1
+
+# you can try number 2

@@ -1,0 +1,49 @@
+1. click database create world (database) as we do not want to use the default one (postgres)
+
+2. click world and schemas and click tables. The tables are empty.
+
+3. Click query tool icon to create table:
+
+CREATE TABLE capitals (
+	id SERIAL PRIMARY KEY,
+	country VARCHAR(45),
+	capital VARCHAR(45)
+);
+
+# serial will automatically add id no
+# last field cannot have comma
+
+4. run the code (play button)
+
+5. click tables and refresh. You'll see the capitals
+
+6. click capitals, view data, all rows -- the data will be displayed
+
+7. to import data (capitals.csv and flags.csv) -- right click capitals. Click import/export data.
+
+8. go to Options. Checkmark (switch on) the Header. It will tell the import that the first line is a header. Then click OK.
+
+9. If you want to rename your field (id/country/capital), click the id for example, properties and rename it.
+
+10. click tables, refresh. Click capitals, view data, all rows. Now, you can see the data of the capitals from the countries. Now we can use the data. 
+
+-----------------------------
+
+Exercise for you: import the flags.csv.
+
+# TEXT data type will handle UTF-8 (emoji) better
+
+1. click world and click the Query Tool icon. 
+
+2. CREATE TABLE flags (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(45),
+	flag TEXT
+);
+
+3. click play button. Click world and refresh. Check the new table of flag
+
+4. click flags and view data. Then, import flags.csv. Options, check the Header. Click ok.
+
+5. Click tables and refresh. View data and all rows.
+

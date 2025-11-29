@@ -1,0 +1,23 @@
+UNIQUE and NOT NULL. UNIQUE means value cannot be repeated in the table. No other value stored can be the same (avoids duplicates). NOT NULL means missing or empty values are not allowed. Attempts to add NULL will result in an error. We are going to make exercise:
+
+1. npm i -- to install all the required node modules
+2. go to db -- click the query tool icon:
+
+CREATE TABLE visited_countries (
+	id SERIAL PRIMARY KEY,
+	country_code CHAR(2) NOT NULL UNIQUE
+)
+
+3. click tables and refresh it. The visited_countries table will be shown. 
+
+4. view data to see the table.
+
+5. click add row icon to add data manually. Let it empty.
+
+6. click save data changes icon. It will not accept null value.
+
+7. look at countries.csv to get the country_code. Add MY, CN and SA. Then, save by clicking the save data changes icon. The id is not important in terms of its number arrangement as long as it's unique.
+
+8. run the app -- nodemon solution1.js
+
+9. Check at the browser the country that you have visited. Next, go to 10

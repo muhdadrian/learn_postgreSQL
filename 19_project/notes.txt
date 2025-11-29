@@ -1,0 +1,10 @@
+Permalist Project (A Permanent Todo List) to apply the CRUD:
+
+1. npm i
+
+2. create permalist database
+
+3. create table and insert the values (queries.sql)
+
+4. not null in queries.sql is an optional
+

@@ -1,0 +1,4 @@
+1. import pg in index.js
+2. run the app -- nodemon index.js
+3. try to comment the db.connection in index. It will randomly choose only France, UK and US.
+4. for exercise go to 6 -- 8.2 Postgres Read

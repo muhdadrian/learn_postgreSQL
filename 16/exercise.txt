@@ -1,0 +1,63 @@
+1. copy and paste the SQL command below to Query:
+
+-- Many to Many --
+CREATE TABLE class (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(45)
+);
+
+CREATE TABLE enrollment (
+  student_id INTEGER REFERENCES student(id),
+  class_id INTEGER REFERENCES class(id),
+  PRIMARY KEY (student_id, class_id)
+);
+
+# the REFERENCES above are foreign keys
+# the PRIMARY KEY is unique
+
+2. We add data:
+
+-- Data --
+INSERT INTO student (first_name, last_name)
+VALUES ('Jack', 'Bauer');
+
+INSERT INTO class (title)
+VALUES ('English Literature'), ('Maths'), ('Physics');
+
+INSERT INTO enrollment (student_id, class_id ) VALUES (1, 1), (1, 2);
+INSERT INTO enrollment (student_id ,class_id) VALUES (2, 2), (2, 3);
+
+3. We join the two tables:
+
+SELECT *
+FROM enrollment 
+JOIN student ON student.id = enrollment.student_id
+JOIN class ON class.id = enrollment.class_id;
+
+# the 1-2 columns with names are enrolment table, 3-5 columns are student table and the last two columns are class table
+
+4. Queries using Aliases:
+
+SELECT student.id AS id, first_name, last_name, title
+FROM enrollment 
+JOIN student ON student.id = enrollment.student_id
+JOIN class ON class.id = enrollment.class_id;
+
+# stud is student in short form
+
+5. We can shorten & simplify our queries:
+
+SELECT s.id AS id, first_name, last_name, title
+FROM enrollment AS e
+JOIN student AS s ON s.id = e.student_id
+JOIN class AS c ON c.id = e.class_id;
+
+6. Omitting the AS keyword:
+
+SELECT s.id AS id, first_name, last_name, title
+FROM enrollment e
+JOIN student s ON s.id = e.student_id
+JOIN class c ON c.id = e.class_id;
+
+
+

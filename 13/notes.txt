@@ -1,0 +1,22 @@
+1. we need to fix the error -- if you type the non-existant country it will hang.
+2. go to solution2 then to solution3 for try and exception to catch error
+
+The exercise:
+when the user enters a country that does not exist, show the message "Country does not exist, try again".
+
+when the user enters a country that has been added previously, show the message "Country has already been added, try again".
+
+You can accomplish this with some try-catch blocks and passing an error to the index.ejs go to solution3.
+
+3. now we are going to query for a long country name (Tanzania for e.g):
+
+SELECT <COLUMN>
+FROM <TABLE>
+WHERE <COLUMN> LIKE <PATTERN>;
+
+SELECT country
+FROM world_food
+WHERE country LIKE '%' || 'a';
+
+The exercise:
+update your code to use the WHERE LIKE pattern to match countries. The user should be able to enter a shortened, unofficial country name that is not case-sensitive (e.g: Tanzania or tanzania) -- go to solution4

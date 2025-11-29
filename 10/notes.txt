@@ -1,0 +1,2 @@
+1. go to index.ejs to learn the code. Collapse the section, svg for you to learn the code conveniently
+2. set up the db connection (you can read the doc in npm) in index.js 

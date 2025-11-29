@@ -1,0 +1,20 @@
+INSERT Data
+
+INSERT INTO <TABLE> (<COLUMN1>, <COLUMN2>)
+VALUES (<VALUE1>, <VALUE2>) 
+
+Exercise:
+Use pgAdmin's query tool to insert a new row into the 'world_food' table with Italy's rice and wheat production data.
+
+Italy | 1.46 | 7.3
+
+My answer which is wrong:
+INSERT INTO world_food (rice_production, wheat_production)
+VALUES (1.46, 7.3)
+
+The correct answer:
+INSERT INTO world_food (country, rice_production, wheat_production)
+VALUES ('Italy', 1.46, 7.3);
+
+Another Exercise:
+Create a new table using pgAdmin called 'countries' inside the 'world' database. Import the data from the countries.csv. You should have a CHAR(2) country_code column and a VARCHAR(100) country_name column.

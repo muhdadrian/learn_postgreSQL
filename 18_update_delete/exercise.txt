@@ -1,0 +1,56 @@
+CREATE TABLE example (
+	a integer,
+	b integer,
+	c integer,
+	UNIQUE (a, c)
+);
+
+# three columns of a, b and c.
+# unique means:
+
+a = 1   |    a = 1
+b = 1   |    b = 1
+c = 1   |    c = 2     
+
+# c cannot equal to a. It must be something else
+# for example error catching in family travel tracker:
+- in visited_countries table allow to insert user id and country that they have visited.
+- the country code must be unique.
+- in this case it can't be unique, as two family members might be visited to the same country on the same trip.
+- but, what has to be unique is user id and the country they went to has be to be unique together. It cannot be FR 1 (id) and FR 1, but FR 1 and FR 2.   
+
+Exercise:
+1. use the alter command for visited_countries table 
+
+	ALTER TABLE visited_countries ADD UNIQUE(user_id, country_code)
+
+# debugging:
+SELECT user_id, country_code, COUNT(*)
+FROM visited_countries
+GROUP BY user_id, country_code
+HAVING COUNT(*) > 1;
+
+# delete duplicate:
+DELETE FROM visited_countries
+WHERE id IN (
+  SELECT id
+  FROM (
+    SELECT id, ROW_NUMBER() OVER (PARTITION BY user_id, country_code ORDER BY id) AS rnum
+    FROM visited_countries
+  ) t
+  WHERE t.rnum > 1
+);
+
+# after doing the debugging and deleting the duplicate above:
+
+ALTER TABLE visited_countries ADD UNIQUE(user_id, country_code);
+
+
+2. if we enter the command below:
+
+	INSERT INTO visited_countries (user_id, country_code) VALUES (1, 'FR')
+
+# the code above will result:
+ERROR:  Key (user_id, country_code)=(1, FR) already exists.duplicate key value violates unique constraint 
+
+# this will prevent from duplicate of visited country by a user

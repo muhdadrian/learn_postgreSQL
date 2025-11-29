@@ -1,0 +1,4 @@
+1. npm i -- to install all the node modules
+2. nodemon solution -- to run the app
+3. stop the server
+4. npm i pg -- to be used in index

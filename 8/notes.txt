@@ -1,0 +1,52 @@
+TO QUERY THE DATA USING SELECT, WHERE AND LIKE:
+
+1. Click the Query Tool icon.
+2. Write SQL query to retrieve all the columns from the world_food table:
+
+@ SELECT * FROM world_food -- Then click play button. You'll receive all the rows and columns.
+
+SELECT * FROM <TABLE>
+
+3. To select only a column. We want to isolate the column from the table:
+
+@ SELECT country FROM world_food
+
+SELECT <COLUMN> FROM <TABLE>
+
+4. To select multi-column (write a query to retrieve both country and wheat_production columns):
+
+@ SELECT country, wheat_production FROM world_food
+
+SELECT <COLUMN>, <COLUMN> FROM <TABLE>
+
+5. WHERE Equals. Write a query to retrieve rice_production of the US.
+
+@ SELECT rice_production FROM world_food WHERE country = 'United States' 
+
+SELECT <COLUMN>
+FROM <TABLE>
+WHERE <CONDITION>
+
+# other valid signs similar to equal (=) is >, <, >=, <=.
+
+6. Write a query to retrieve all the countries which produce more than 20 million metric tons of wheat: 
+
+@ SELECT country FROM world_food WHERE wheat_production > 20
+
+SELECT <COLUMN>
+FROM <TABLE>
+WHERE <CONDITION>
+
+7. WHERE LIKE. We want to query US for example but we can't really remember whether it's 'United States' or 'United States of America'. In SQL we can use % to represent a wild card -- 'United' || '%' -- we have two strings merged by the double pipe -> United % (it could be anything US, UK etc). Now write query to retrieve the countries that start with the letter "U". 
+
+@ SELECT country FROM world_food WHERE country LIKE 'U' || '%' 
+
+SELECT <COLUMN>
+FROM <TABLE>
+WHERE <COLUMN> LIKE <PATTERN>
+
+8. WRITE a query to retrieve all the countries that have a name ending in 'a':
+
+@ SELECT country FROM world_food WHERE country LIKE '%' || 'a'
+
+# double pipe in programming is OR, but in SQL it's a concatenation (merged two strs)

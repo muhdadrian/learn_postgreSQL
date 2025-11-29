@@ -1,0 +1,25 @@
+One to Many Relationship:
+
+1. For e.g the table one is student and table two is many homework:
+
+CREATE TABLE student (
+	id SERIAL PRIMARY KEY,
+	first_name TEXT,
+	last_name TEXT
+);
+
+CREATE TABLE homework_submission (
+	id SERIAL PRIMARY KEY,
+	mark INTEGER,
+	student_id INTEGER REFERENCES student(id)
+);
+
+# if you take the student as a starting point to homework, you call it as one to many relationship. But, if you take the homework submission as a starting point, then you call it as Many to 'One Relationship'.
+
+# The id (Primary Key) in student table is linked with Homework Submission by the student_id (Foreign Key). 
+
+# for table name it could be either in singular or plural -- contact_detail | contact_details, homework_submission | homework_submissions, student | students  
+
+Many to One Relationship:
+
+Customer Database -- one of your customers has many orders. When, you want to link those orders with the customer, then you have many to one relationship.

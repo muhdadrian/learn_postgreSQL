@@ -1,0 +1,15 @@
+We are going to cover the alter, drop, update and delete.
+
+Alter:
+
+ALTER TABLE <TABLE TO ALTER>
+			<DO SOMETHING>
+
+ALTER TABLE student
+			RENAME TO user;
+
+ALTER TABLE user
+			ALTER COLUMN first_name TYPE VARCHAR(20);
+
+ALTER TABLE contact_detail
+			ADD email TEXT

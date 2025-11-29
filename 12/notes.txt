@@ -1,0 +1,17 @@
+in query.sql:
+
+INSERT INTO world_food 
+(country, rice_production, wheat_production)
+VALUES ('Italy', 1.46, 7.3);
+
+while in index.js:
+
+db.query("INSERT INTO world_food
+(country, rice_production, wheat_production)
+VALUES ($1, $2, $3)"
+["Italy", 1.46, 7.3]);
+
+
+# now go to index.js:
+
+1. make a route of app.post("/add") to capture the data posted from the form (action=add) in index.ejs

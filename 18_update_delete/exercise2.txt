@@ -1,0 +1,56 @@
+DROP TABLE 
+
+DROP TABLE <NAME OF TABLE>     (from db)
+
+# be careful when using drop command
+
+DROP TABLE IF EXISTS visited_countries, users;
+
+# in pg admin you can click the visited_countries and then right click Delete (simple and straightforward)
+
+
+UPDATE DATA
+
+UPDATE <TABLE TO UPDATE>
+SET <COLUMN TO UPDATE> = value, ...
+WHERE <SOME CONDITION>;
+
+# as a challenge update your users table. Change the name of Angela to Angelena:
+
+Hint:
+id = 1
+name -> 'Angelina'
+
+Solution:
+
+UPDATE users
+SET name = 'Angelina'
+WHERE id = 1;
+
+
+ORDER BY
+
+SELECT * FROM <SOME TABLE>
+ORDER BY <SOME CONDITION>;
+
+# to order the id by ascending:
+SELECT * FROM users ORDER BY id ASC;
+
+# as a challenge reorder the users id in descending order:
+SELECT * FROM users ORDER BY id DESC;
+
+DELETE DATA
+
+DELETE FROM <TABLE TO DELETE>
+WHERE <SOME CONDITION>;
+
+# to delete the entire table the command is DROP (drop the table from the db)
+# to delete data the command is delete
+
+# challenge -- use a delete statement to remove a single row from your visited_countries table:
+
+DELETE FROM visited_countries WHERE id = 45
+
+# another option is by using AND combination:
+
+DELETE FROM visited_countries WHERE user_id = 1 AND country_code = 'FR' 

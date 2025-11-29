@@ -1,0 +1,23 @@
+Just imagine you want to track your family travel 
+
+Instructions:
+
+1. modify index.js to add the multi-user functionality.
+
+2. find a way to fetch the data (country_code and color) for the selected user in the tab up top from Postgres.
+
+3. Link the users and visited_countries tables. The users table should contain user names and their colour for the map.
+
+Hint 1: you may need to delete and re-create some tables.
+
+Hint 2: change the queries to JOIN certain tables in the index.js.
+
+Hint 3: figure out how to query for the current user's data.
+
+Hint 4: you will need to write code under the "/user", "/new", and "/add" routes.
+
+Hint 5: try using the RETURNING keyword to return data that was inserted.
+
+(You won't need to modify the .ejs files at all)
+
+# For solution go to notes.txt

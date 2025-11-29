@@ -1,0 +1,5 @@
+1. npm i -- to install all the node modules
+2. nodemon solution.js -- to run the app (check your password). 
+3. open the capital db -- view data, so that it can be accessed by the browser (no need to do this as the db function will connect the db).
+4. after testing the quiz, quit the server first.
+5. install -- npm i pg (to be used by pg.Client). Go to 5 to import pg in index.js
